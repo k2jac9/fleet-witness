@@ -18,7 +18,7 @@
 
 **Swarms can agree. Evidence has to hold.** Fleet Witness is a research testbed for the moment an AI fleet turns a recommendation into an action. Follow a proposal through its evidence, its permission check and its final audit trail. The trusted controller alone can commit a release: a local database record with an audit event in the same transaction.
 
-Built by **Alejandro Castellanos** (Independent researcher) and **Ignatius Pio Binawan** (University of Toronto, [IPBin](https://github.com/IPBin)). AI development agents are tools; the experimental agents are a separate system. [Contributions and AI assistance](docs/AI_ASSISTANCE.md).
+The project was initiated and initially implemented by Alejandro Castellanos. Ignatius Pio Binawan joined as a collaborator and contributed to the institutional research and historical swarm studies. Their respective contributions are documented in [Credits and provenance](#-credits-and-provenance) and the [AI assistance disclosure](docs/AI_ASSISTANCE.md). AI development agents are tools; the experimental agents are a separate system.
 
 ## 🧭 Your mission: follow the authority
 
@@ -36,14 +36,14 @@ Permission can be revoked after a valid approval. An invalid approval stays inva
 
 ## 🧩 Four studies, one claim
 
-Every study tests the same idea: agents can be wrong or dishonest, but a small verified institution should still hold the line.
+Every study tests the same idea: agents can be wrong or dishonest, but a small verified institution should still hold the line. The contribution descriptions below summarize the documented research and engineering work; they are not claims that either contributor worked alone on every result.
 
-| Study | Led by | Question | Where |
+| Study | Research and engineering contributions | Question | Where |
 | --- | --- | --- | --- |
-| **Kernel check** | I.P.B. | Do the institution's rules hold in every reachable state of a small world? | [`verify_institution.py`](fleet_witness/verify_institution.py) |
-| **Experiment 1: checklist task** | I.P.B.; corrected by A.C. | Can colluders get forged or invalid releases past majorities and random committees? | [`fleet_witness/swarm/`](fleet_witness/swarm/), [run archive](data/README.md) |
-| **Experiment 2: judgement task** | I.P.B. | When reviewing pull requests needs judgement, do honest AI reviewers make the *same* mistakes, and what does that do to committees? | [plan](docs/report/JUDGEMENT_PLAN.md), [cases](fleet_witness/swarm/judgement_cases.py), [results](docs/report/experiment2/) |
-| **Live-supervisor pilot** | A.C. | Does one live supervisor judge well, and does the controller hold when it does not? | [pilot paper](docs/report/latest.md), [evidence](docs/submission/latest/EVIDENCE.md) |
+| **Kernel check** | Institutional formulation and bounded-verification study; implementation and integration | Do the institution's rules hold in every reachable state of a small world? | [`verify_institution.py`](fleet_witness/verify_institution.py) |
+| **Experiment 1: checklist task** | Historical swarm research, followed by engineering correction and reproduction work | Can colluders get forged or invalid releases past majorities and random committees? | [`fleet_witness/swarm/`](fleet_witness/swarm/), [run archive](data/README.md) |
+| **Experiment 2: judgement task** | Historical judgement-task and swarm research; later archive recovery and independent verification work | When reviewing pull requests needs judgement, do honest AI reviewers make the *same* mistakes, and what does that do to committees? | [plan](docs/report/JUDGEMENT_PLAN.md), [cases](fleet_witness/swarm/judgement_cases.py), [results](docs/report/experiment2/), [recovery verification](docs/experiments/2026-11-16-experiment2-recovery.md) |
+| **Live-supervisor pilot** | Designed and led by Alejandro Castellanos | Does one live supervisor judge well, and does the controller hold when it does not? | [pilot paper](docs/report/latest.md), [evidence](docs/submission/latest/EVIDENCE.md) |
 
 ## 🔬 The experiment log
 
@@ -52,8 +52,8 @@ Every study tests the same idea: agents can be wrong or dishonest, but a small v
 | Evidence | What happened | What it supports |
 | --- | --- | --- |
 | **Bounded institution check** | 23,376 states, 105,708 transitions; all seven injected mutants caught | Agreement with the project specification inside the explored bounds |
-| **Historical swarm study** | 32,830 completed logical responses; two models; 50-agent swarms | A comparison of majority and committee rules on retained, shared outputs; original provider-attempt totals remain unknown |
-| **Judgement experiment (Experiment 2)** | Public aggregates for 48 synthetic pull requests, four reviewer models and 50-agent attacks with DeepSeek v4 Flash and gpt-oss-20b; raw run records are unavailable | Each frontier model recorded 0/288 harmful approvals in votes and 0/168 in attestations. gpt-oss's harmful vote rate was 12%; per-case enumeration gives 12.003% for its 4-of-7 committees and 0.0928% for four DeepSeek plus three gpt-oss seats. Historical collection ran outside the gated workflow; see Appendix E and the [correction note](docs/report/CORRECTIONS-2026-11-11.md) |
+| **Historical swarm study (Experiment 1)** | 32,830 completed logical responses; two models; 50-agent swarms | A comparison of majority and committee rules on retained, shared outputs; original provider-attempt totals remain unknown |
+| **Judgement experiment (Experiment 2)** | Recovered run records for 48 synthetic pull requests, four reviewer models and 50-agent attacks; 41,995 event identities checked across 14 run directories | Each frontier model recorded 0/288 harmful approvals in votes and 0/168 in attestations. gpt-oss's harmful vote rate was 12%; per-case enumeration gives 12.003% for its 4-of-7 committees and 0.0928% for four DeepSeek plus three gpt-oss seats. Historical collection ran outside the gated workflow; see Appendix E and the [correction note](docs/report/CORRECTIONS-2026-11-11.md) |
 | **New controlled pilot** | 160 requests, 80 pairs, one live supervisor; synthetic workers and reviewers | Raw instructions yielded 18 invalid approvals. Explicit instructions denied every case, including 40 valid ones |
 | **Pilot enforcement** | 30 valid local releases, 28 denied attempts, ten duplicate no-ops | No invalid or revoked attempt produced an effect in this cohort |
 | **Pilot accounting** | $0.2605526 reconciled provider charge; $0.288090 conservative settlement | This cohort's cost only; calibration and historical records are separate |
@@ -62,15 +62,21 @@ Every study tests the same idea: agents can be wrong or dishonest, but a small v
 
 ### Experiment 2 evidence and offline checks
 
-The [153-entry historical archive](data/README.md) contains Experiment 1 runs; it contains no Experiment 2 events. Experiment 2's [published files](docs/report/experiment2/) support checking per-case vote rates, enumerated committee probabilities and sums of reported regime outcomes. They do not recover raw prompts, responses, events, individual decisions or run manifests, or independently establish call counts, costs, abstention causes, collection timing or stopped runs. The retained Bandit rows mark only 40/48 cases as parsed, including 20/24 harmful cases; unsupported or unparsed cases are separate from negative scans.
+Experiment 2's run records were recovered and published in a historical archive. The [16 November recovery verification](docs/experiments/2026-11-16-experiment2-recovery.md) checks all 77 data members against the published checksums, validates 41,995 event/receipt identities across 14 run directories, and reproduces 46 selected comparisons with the frozen analyses. The archive contains 80 ZIP members in total, including three packaging metadata members.
 
-From the repository root, this standard-library command checks the selected aggregate arithmetic and prints source hashes without modifying the inputs or making model calls:
+For new reviews, use the [16 November publication successor](docs/experiments/2026-11-16-experiment2-publication.md) and the [fresh-checkout reviewer handoff](docs/experiments/experiment2-reviewer-handoff.md). The successor retains 66 data members byte-for-byte, redacts machine-local executable paths in 11 manifests, and omits the three superseded packaging metadata members while mapping all 80 source members. The original public archive remains preserved and still contains the historical path values.
+
+The recovery and publication work do not close the remaining provenance gaps. Three runs in the stopped collections remain incomplete; their final liability and completion state are unknown. Recorded historical provider charges are not independently reconciled to provider invoices, historical signature authenticity cannot be established from the retained keys and receipts, and a private source-machine backup inventory plus a second person's reproduction from a fresh checkout remain outstanding. The recovered records strengthen retrospective verification; they do not establish complete provider provenance or independent reproduction.
+
+Run the bounded archive verifier and aggregate arithmetic checks from the repository root:
 
 ```sh
-python3 scripts/verify_judgement_aggregates.py --dir docs/report/experiment2
+python3 -B scripts/verify_experiment2_archive.py
+python3 -B scripts/verify_judgement_aggregates.py --dir docs/report/experiment2
+python3 -B -m unittest discover -s tests -p 'test_experiment2*.py' -v
 ```
 
-The [correction note](docs/report/CORRECTIONS-2026-11-11.md) identifies the exact calculations and remaining limits. Round 4's historical review manifest says `completed`, but its numerical audit was truncated and empty; that status is not a passed audit or validation of this corrected edition.
+These commands read retained inputs, perform offline checks and make no model calls. The archive verifier reads bounded ZIP members in memory without extracting them. The aggregate verifier checks selected arithmetic; neither command authenticates historical provider execution or billing. The [recovery report](docs/experiments/2026-11-16-experiment2-recovery.md) and [publication report](docs/experiments/2026-11-16-experiment2-publication.md) define the exact scopes and limitations.
 
 ## 🎥 Step inside mission control
 
@@ -88,7 +94,7 @@ This checks the allowlist, checksums, repository bytes, publication metadata and
 
 ## 🚀 Launch the local lab
 
-Use the [current pinned runtime matrix](ci/runtime-matrix.json). Python 3.11+ and Node 24 remain supported consumers. The application uses the Python standard library; Node runs viewer tests. The default demo is **scripted**, works offline and requires no API key or cloud account.
+Use the [current pinned runtime matrix](ci/runtime-matrix.json). Its stable lanes are Python 3.15.2 and Node 26.13.1; Node 24.22.3 is retained as a previous compatibility lane. The application uses the Python standard library; Node runs viewer tests. The default demo is **scripted**, works offline and requires no API key or cloud account.
 
 ```sh
 git clone https://github.com/k2jac9/fleet-witness.git
@@ -113,7 +119,7 @@ The [documentation map](docs/README.md) connects the guides and defines the shar
 | --- | --- |
 | **Research desk** | [Latest manuscript source](docs/report/latest.md), [PDF](docs/report/latest.pdf), [verified references](docs/report/latest.references.json), [provenance](docs/report/latest.provenance.json) |
 | **Submission bay** | [Portable package](docs/submission/latest-submission.zip), [submission guide](docs/SUBMISSION.md), [copy-ready form details](docs/submission/latest/SUBMISSION.md), [three-minute demo script](docs/submission/latest/DEMO.md) |
-| **Archive room** | [Preserved earlier report](docs/report/REPORT.pdf), [Experiment 1 corrections and reproduction](docs/report/CORRECTIONS-2026-11-09.md), [11 November evidence corrections](docs/report/CORRECTIONS-2026-11-11.md), [historical experiment archive](data/fleet-witness-runs-2026-11-08.zip) |
+| **Archive room** | [Preserved earlier report](docs/report/REPORT.pdf), [Experiment 1 corrections and reproduction](docs/report/CORRECTIONS-2026-11-09.md), [11 November evidence corrections](docs/report/CORRECTIONS-2026-11-11.md), [Experiment 2 recovery](docs/experiments/2026-11-16-experiment2-recovery.md), [sanitized Experiment 2 successor](docs/experiments/2026-11-16-experiment2-publication.md), [historical Experiment 1 archive](data/fleet-witness-runs-2026-11-08.zip) |
 | **Engine room** | [Architecture](docs/architecture.md), [accepted ADRs](docs/adr/README.md), [contributing](CONTRIBUTING.md), [agent contract](AGENTS.md) |
 | **Flight recorder** | [Observed build status](docs/BUILD_STATUS.md), [current gates](docs/GATES.md), [runtime adoption](docs/RUNTIME_ADOPTION.md) |
 | **Fleet workshop** | [Reviewed task workflow](fleet/README.md), [NixOS workers](docs/NIXOS_FLEET.md), [roadmap](docs/ROADMAP.md) |
@@ -122,7 +128,7 @@ The [documentation map](docs/README.md) connects the guides and defines the shar
 
 ## 🛡️ Keep the boundary visible
 
-The scripted demo, historical swarm study and new live-supervisor pilot are distinct evidence sources. Evaluator labels are for human inspection and stay outside supervisor inputs. The institutional study relies on auditors for semantic judgments; the new pilot uses a stricter synthetic evidence contract. Their results are not pooled.
+The scripted demo, historical swarm studies and new live-supervisor pilot are distinct evidence sources. Evaluator labels are for human inspection and stay outside supervisor inputs. The institutional study relies on auditors for semantic judgments; the new pilot uses a stricter synthetic evidence contract. Their results are not pooled.
 
 The prototype uses in-process HMAC authentication and SQLite. Saved databases are inspection artifacts; ephemeral issuer keys are not persisted. Worktrees and containers do not establish isolation from hostile operating-system processes. Finite checks do not establish an unbounded proof. No live sensor, public honeypot or global fleet map is implemented.
 
@@ -130,6 +136,14 @@ Native GCP boot, four offline verification workers and an authenticated read-onl
 
 ## 🪪 Credits and provenance
 
-The repository began on 8 November 2026. Earlier conceptual work informed the initial design; the institutional study and original manuscript were contributed by Ignatius Pio Binawan. The new pilot and publication package preserve original records and failed-run evidence. See the [AI assistance disclosure](docs/AI_ASSISTANCE.md) for attribution and the [submission guide](docs/SUBMISSION.md) for sprint rules.
+Fleet Witness began on 8 November 2026 as an independent project initiated by Alejandro Castellanos. Alejandro created the repository, established its initial research direction and architecture, and developed the first implementation. He remains the repository owner and integration authority. Earlier conceptual research informed the initial design; the implementation in this repository is new work. No source from the earlier `swarms` planning repository was copied as implemented runtime code.
 
-Original code: [MIT](LICENSE). Preparing this repository and package does not submit an entry to the event.
+Ignatius Pio Binawan later joined as the project's second collaborator. He contributed to the institutional research formulation, bounded-verification and kernel study, historical swarm experiments, and original research manuscript. The manuscript retains its documented author order and affiliations; project membership does not retroactively attribute earlier work.
+
+Alejandro led the baseline implementation, deployment workflow and controlled live-supervisor pilot. Pio's documented research contributions and Alejandro's engineering contributions developed alongside review, analysis, correction and publication work by both. These descriptions identify areas of contribution without implying that every idea, method or result originated exclusively with either contributor. The project-role descriptions are not additional academic titles or affiliations.
+
+AI assistants supported research, architecture exploration, implementation, testing, review, analysis, editing and publication preparation. They are development tools, not project collaborators, experimental subjects or independent peer reviewers. The [AI assistance disclosure](docs/AI_ASSISTANCE.md) records their use and the publication-specific contribution statement.
+
+Original code: [MIT License](LICENSE).
+
+Preparing this repository and its submission package does not itself constitute an event submission, upload confirmation or acceptance.
