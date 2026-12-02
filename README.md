@@ -94,7 +94,7 @@ This checks the allowlist, checksums, repository bytes, publication metadata and
 
 ## 🚀 Launch the local lab
 
-Use the [current pinned runtime matrix](ci/runtime-matrix.json). Its stable lanes are Python 3.15.2 and Node 26.13.1; Node 24.22.3 is retained as a previous compatibility lane. The application uses the Python standard library; Node runs viewer tests. The default demo is **scripted**, works offline and requires no API key or cloud account.
+Use the [current pinned runtime matrix](ci/runtime-matrix.json). Its stable lanes are Python 3.15.2 and Node 26.14.0; Node 24.23.0 is retained as a previous compatibility lane. The application uses the Python standard library; Node runs viewer tests. The default demo is **scripted**, works offline and requires no API key or cloud account.
 
 ```sh
 git clone https://github.com/k2jac9/fleet-witness.git
